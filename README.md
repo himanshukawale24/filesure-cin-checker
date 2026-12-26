@@ -1,5 +1,7 @@
 # CIN & LLPIN Checker
 
+**[Open the live CIN & LLPIN Checker](https://himanshukawale24.github.io/filesure-cin-checker/)**
+
 A browser tool for checking Indian company and LLP identifiers in bulk. Built by [Himanshu Kawale](https://github.com/himanshukawale24) as an independent FileSure assignment.
 
 **Try it locally** — Download the ZIP from GitHub, extract it and open `index.html`. Choose **Try sample**, then **Check IDs**. No installation or account is needed.
