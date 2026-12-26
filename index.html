@@ -1,0 +1,1021 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>CIN & LLPIN Checker • FileSure</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f2f6fa;
+        color: #102341;
+        font:
+          16px/1.5 "Inter",
+          Arial,
+          sans-serif;
+      }
+      header {
+        position: relative;
+        isolation: isolate;
+        color: white;
+        background: #06132c;
+        margin-bottom: 126px;
+      }
+      #net,
+      .art {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        z-index: -2;
+        pointer-events: none;
+      }
+      #net {
+        opacity: 0.55;
+      }
+      .art {
+        z-index: -1;
+        background:
+          radial-gradient(ellipse at 50% 30%, #06132c 8%, transparent 67%),
+          radial-gradient(ellipse at 0 90%, #085b9c, transparent 52%),
+          radial-gradient(ellipse at 100% 90%, #00647f, transparent 52%);
+      }
+      .art svg {
+        position: absolute;
+        width: 100%;
+        height: 80%;
+        bottom: 0;
+      }
+      nav,
+      footer,
+      .row,
+      button,
+      .logo,
+      .actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      nav,
+      footer,
+      .row {
+        justify-content: space-between;
+      }
+      nav,
+      footer {
+        max-width: 1240px;
+        margin: auto;
+        padding: 22px 5%;
+      }
+      nav {
+        border-bottom: 1px solid #ffffff21;
+      }
+      .logo {
+        font-size: 25px;
+        letter-spacing: -1.2px;
+        font-weight: 700;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+        font-size: 14px;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      nav a {
+        color: #d2e3fc;
+        margin-right: 15px;
+      }
+      button,
+      select {
+        font: 600 14px Arial;
+        color: #1b486d;
+        cursor: pointer;
+        background: none;
+        border: 0;
+        padding: 10px;
+        border-radius: 10px;
+        justify-content: center;
+      }
+      button:hover,
+      select {
+        background: #eef5fb;
+      }
+      button:disabled {
+        opacity: 0.55;
+        cursor: default;
+      }
+      #motion {
+        color: white;
+        border: 1px solid #ffffff42;
+        border-radius: 50%;
+        width: 36px;
+        height: 36px;
+      }
+      #motion:hover {
+        background: #164464;
+      }
+      .intro {
+        text-align: center;
+        padding: 56px 16px 0;
+      }
+      .eyebrow {
+        font: 600 11px/1.3 monospace;
+        letter-spacing: 2px;
+        color: #71ebd9;
+        text-transform: uppercase;
+      }
+      .eyebrow:before {
+        content: "";
+        display: inline-block;
+        width: 7px;
+        height: 7px;
+        border-radius: 100%;
+        background: currentColor;
+        box-shadow: 0 0 12px;
+        margin-right: 10px;
+      }
+      h1 {
+        font-size: clamp(42px, 5.7vw, 80px);
+        letter-spacing: -0.064em;
+        line-height: 1.07;
+        margin: 18px 0 16px;
+      }
+      h1 span {
+        color: #63ebdb;
+        background: linear-gradient(110deg, #68bcff, #62ffe1);
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      p {
+        margin: 0;
+        color: #556882;
+      }
+      .intro p {
+        color: #c5d6ed;
+        font-size: 18px;
+        max-width: 525px;
+        margin: auto;
+      }
+      main,
+      .panel {
+        width: min(820px, 92%);
+        margin: auto;
+      }
+      .panel {
+        position: relative;
+        top: 96px;
+        margin-top: -56px;
+        background: white;
+        box-shadow:
+          0 18px 50px #0620481c,
+          0 0 0 6px #ffffff1f;
+        color: #142844;
+        padding: 24px 28px;
+        border-radius: 22px;
+      }
+      label {
+        font-weight: 700;
+        font-size: 17px;
+        letter-spacing: -0.45px;
+      }
+      #sample {
+        color: #075cc3;
+      }
+      textarea {
+        resize: vertical;
+        display: block;
+        width: 100%;
+        min-height: 126px;
+        border: 1px solid #d6e0ed;
+        background: #f8fafc;
+        padding: 16px;
+        border-radius: 12px;
+        margin: 12px 0 18px;
+        font:
+          16px/1.65 "Consolas",
+          monospace;
+        color: #112946;
+        overscroll-behavior: contain;
+      }
+      textarea::placeholder {
+        color: #687d98;
+      }
+      :focus-visible {
+        outline: 3px solid #53a7ff;
+        outline-offset: 2px;
+      }
+      .primary {
+        background: linear-gradient(110deg, #1267f4, #144ce1);
+        color: white;
+        box-shadow: 0 5px 12px #145ce530;
+        padding: 16px 22px;
+        font-size: 15px;
+      }
+      .primary:hover {
+        background: #064bc7;
+      }
+      small,
+      footer {
+        font-size: 13px;
+        color: #546984;
+      }
+      .note {
+        text-align: center;
+        font-size: 13px;
+        display: flex;
+        gap: 7px;
+        align-items: center;
+        justify-content: center;
+      }
+      section {
+        padding-top: 42px;
+        scroll-margin-top: 4px;
+      }
+      h2 {
+        font-size: 28px;
+        letter-spacing: -1.15px;
+        margin: 0 0 8px;
+      }
+      article,
+      .guide {
+        background: white;
+        border: 1px solid #dbe5ef;
+        border-radius: 16px;
+        margin: 14px 0;
+        padding: 22px;
+      }
+      .parts {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 18px 0;
+      }
+      .parts button {
+        font: 700 18px monospace;
+        flex: auto;
+        padding: 12px 6px;
+        color: var(--c);
+        background: color-mix(in srgb, var(--c) 9%, white);
+        border: 1px solid transparent;
+      }
+      .parts button[aria-pressed="true"] {
+        border-color: var(--c);
+        box-shadow: 0 3px 0 var(--c);
+      }
+      details {
+        padding: 17px 0;
+        border-bottom: 1px solid #dbe5ef;
+      }
+      summary {
+        font-weight: bold;
+        cursor: pointer;
+      }
+      details p {
+        margin-top: 10px;
+      }
+      footer {
+        margin-top: 55px;
+        border-top: 1px solid #dbe5ef;
+      }
+      code {
+        font-size: 16px;
+        font-weight: bold;
+        overflow-wrap: anywhere;
+        min-width: 0;
+      }
+      .badge {
+        font-size: 13px;
+        color: #006759;
+        background: #d9faf0;
+        padding: 5px 10px;
+        border-radius: 9px;
+        font-weight: bold;
+      }
+      .bad,
+      .errors {
+        color: #ad2432;
+        background: #fff1f3;
+      }
+      .errors {
+        padding: 12px 15px;
+        border-radius: 8px;
+        margin-top: 12px;
+        white-space: pre-line;
+        overflow-wrap: anywhere;
+      }
+      dl {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(146px, 1fr));
+        gap: 16px;
+        margin-bottom: 0;
+      }
+      dt {
+        font-size: 13px;
+        color: #556882;
+      }
+      dd {
+        margin: 0;
+        font-weight: 600;
+      }
+      .row {
+        flex-wrap: wrap;
+      }
+      article p {
+        margin-top: 12px;
+        font-size: 14px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      html.lenis,
+      html.lenis body {
+        height: auto;
+      }
+      @media (max-width: 600px) {
+        nav {
+          padding: 16px 5%;
+        }
+        .logo {
+          font-size: 21px;
+        }
+        nav a {
+          margin-right: 2px;
+          font-size: 13px;
+        }
+        .intro {
+          padding-top: 38px;
+        }
+        h1 span {
+          display: block;
+        }
+        .intro p {
+          font-size: 16px;
+          max-width: 340px;
+        }
+        .panel {
+          padding: 14px;
+          top: 98px;
+          margin-top: -66px;
+          border-radius: 16px;
+        }
+        label {
+          font-size: 15px;
+        }
+        button {
+          padding: 9px 5px;
+          font-size: 13px;
+        }
+        .primary {
+          padding: 14px;
+        }
+        .panel .actions {
+          width: 100%;
+        }
+        .primary {
+          flex: 1;
+        }
+        .note {
+          font-size: 12px;
+        }
+        article,
+        .guide {
+          padding: 15px;
+        }
+        .parts {
+          gap: 4px;
+        }
+        .parts button {
+          font-size: 14px;
+          padding: 10px 4px;
+        }
+        dl {
+          grid-template-columns: 1fr 1fr;
+        }
+        h2 {
+          font-size: 24px;
+        }
+        code {
+          font-size: 14px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header id="top">
+      <div id="net" aria-hidden="true"></div>
+      <div class="art" aria-hidden="true">
+        <svg viewBox="0 0 1440 500" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="ocean">
+              <stop stop-color="#42aaff" />
+              <stop offset=".5" stop-color="#386fff" />
+              <stop offset="1" stop-color="#54ffec" />
+            </linearGradient>
+          </defs>
+          <g id="waves" fill="none" stroke="url(#ocean)"></g>
+        </svg>
+      </div>
+      <nav>
+        <div class="logo">
+          <svg
+            width="32"
+            height="35"
+            viewBox="0 0 32 35"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path d="M2 33V4Q2 1 5 1H29L23 8H9V26Z" fill="#69f5df" />
+            <path d="M12 12H29L23 19H12Z" fill="#60abff" />
+            <path
+              d="M12 26L17 31L30 17"
+              stroke="#69f5df"
+              stroke-width="4"
+            /></svg
+          >FileSure
+        </div>
+        <div class="actions">
+          <a href="#guide">How it works</a
+          ><button id="motion" aria-label="Pause motion" hidden>Ⅱ</button>
+        </div>
+      </nav>
+      <div class="intro">
+        <div class="eyebrow">India · Corporate identifiers</div>
+        <h1>CIN &amp; LLPIN <span>Checker</span></h1>
+        <p>
+          Check a list of company and LLP IDs. Decode each number and see
+          exactly where an error occurs.
+        </p>
+      </div>
+      <div class="panel">
+        <div class="row">
+          <label for="ids">One ID per line</label
+          ><button id="sample">
+            <svg
+              width="17"
+              height="17"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <path
+                d="M9 3Q10 12 18 13Q10 14 9 23Q8 14 1 13Q8 12 9 3ZM19 1V9M15 5H23"
+              /></svg
+            >Try sample
+          </button>
+        </div>
+        <textarea
+          id="ids"
+          data-lenis-prevent
+          rows="4"
+          spellcheck="false"
+          autocapitalize="characters"
+          placeholder="L17110MH1973PLC019786&#10;AAA-1234"
+        ></textarea>
+        <div class="row">
+          <small id="count">0 identifiers</small>
+          <div class="actions">
+            <button id="clear" disabled>Clear</button
+            ><button class="primary" id="check" disabled>
+              Check IDs
+              <svg
+                width="20"
+                height="18"
+                viewBox="0 0 20 18"
+                stroke="currentColor"
+                fill="none"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <path d="M1 9H18M11 2L18 9L11 16" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+    <main>
+      <p class="note">
+        <svg
+          width="15"
+          height="16"
+          viewBox="0 0 16 18"
+          stroke="currentColor"
+          fill="none"
+          stroke-width="1.6"
+          aria-hidden="true"
+        >
+          <rect x="2" y="8" width="12" height="9" rx="2" />
+          <path d="M4 8V5a4 4 0 0 1 8 0V8" /></svg
+        >Checked in your browser · No registry lookup
+      </p>
+      <section id="results" hidden tabindex="-1">
+        <div class="row">
+          <h2>Results</h2>
+          <button id="csv">↓ Export all as CSV</button>
+        </div>
+        <div class="row">
+          <p id="stats" role="status"></p>
+          <select id="filter" aria-label="Filter results">
+            <option>All</option>
+            <option>Valid</option>
+            <option>Invalid</option>
+            <option>Duplicates</option>
+          </select>
+        </div>
+        <div id="list"></div>
+        <div class="row" id="pages">
+          <button id="prev">← Previous</button><small id="page"></small
+          ><button id="next">Next →</button>
+        </div>
+      </section>
+      <section id="guide">
+        <h2>Inside a CIN</h2>
+        <p>Select a segment to see what it tells you.</p>
+        <div class="guide">
+          <div class="parts" id="parts"></div>
+          <p id="meaning" aria-live="polite"></p>
+        </div>
+        <details>
+          <summary>What can an LLPIN tell me?</summary>
+          <p>
+            AAA-1234 follows the LLP format of three letters, a hyphen and four
+            digits. It identifies a limited liability partnership. State and
+            incorporation year require a records lookup. Company listing and
+            type codes don’t apply.
+          </p>
+        </details>
+        <details>
+          <summary>Does a valid result prove registration?</summary>
+          <p>
+            No. This demo checks structure and known codes. It cannot confirm
+            registration, current status or ownership. Verify important
+            decisions against Ministry of Corporate Affairs records.
+          </p>
+        </details>
+        <details>
+          <summary>Can I paste a whole spreadsheet column?</summary>
+          <p>
+            Yes. Paste one column without a heading. Blank rows are skipped,
+            lowercase letters are capitalised and repeated IDs are flagged. The
+            CSV includes every non-empty row in its original order.
+          </p>
+        </details>
+      </section>
+    </main>
+    <footer>FileSure · Design demo<a href="#top">Back to top ↑</a></footer>
+    <script>
+      const $ = (id) => document.getElementById(id);
+      for (let i = 0; i < 45; i++) {
+        const path = document.createElementNS(
+          "http://www.w3.org/2000/svg",
+          "path",
+        );
+        path.setAttribute(
+          "d",
+          `M-10 ${130 + i * 8} C280 ${450 - i * 6},400 ${490 + i},700 400 S1150 ${50 + i * 10},1450 ${310 - i * 5}`,
+        );
+        path.setAttribute("opacity", 0.65 - i * 0.011);
+        $("waves").append(path);
+      }
+    </script>
+    <script>
+      const states = {
+        AN: "Andaman and Nicobar Islands",
+        AP: "Andhra Pradesh",
+        AR: "Arunachal Pradesh",
+        AS: "Assam",
+        BR: "Bihar",
+        CH: "Chandigarh",
+        CT: "Chhattisgarh",
+        CG: "Chhattisgarh",
+        DD: "Daman and Diu",
+        DN: "Dadra and Nagar Haveli",
+        DL: "Delhi",
+        GA: "Goa",
+        GJ: "Gujarat",
+        HR: "Haryana",
+        HP: "Himachal Pradesh",
+        JK: "Jammu and Kashmir",
+        JH: "Jharkhand",
+        KA: "Karnataka",
+        KL: "Kerala",
+        LA: "Ladakh",
+        LD: "Lakshadweep",
+        MP: "Madhya Pradesh",
+        MH: "Maharashtra",
+        MN: "Manipur",
+        ML: "Meghalaya",
+        MZ: "Mizoram",
+        NL: "Nagaland",
+        OR: "Odisha",
+        OD: "Odisha",
+        PY: "Puducherry",
+        PB: "Punjab",
+        RJ: "Rajasthan",
+        SK: "Sikkim",
+        TN: "Tamil Nadu",
+        TG: "Telangana",
+        TS: "Telangana",
+        TR: "Tripura",
+        UP: "Uttar Pradesh",
+        UR: "Uttarakhand",
+        UK: "Uttarakhand",
+        UA: "Uttarakhand",
+        WB: "West Bengal",
+      };
+      const types = {
+        PLC: "Public limited",
+        PTC: "Private limited",
+        OPC: "One-person company",
+        GOI: "Central government company",
+        SGC: "State government company",
+        NPL: "Not-for-profit company",
+        FTC: "Foreign subsidiary",
+        GAP: "General association (public)",
+        GAT: "General association (private)",
+        ULL: "Unlimited liability (public)",
+        ULT: "Unlimited liability (private)",
+        FLC: "FLC (legacy classification)",
+      };
+      const fields = [
+        "Entity",
+        "Listing",
+        "State",
+        "Incorporated",
+        "Company type",
+        "Industry code",
+        "Registration no.",
+      ];
+      const year = new Date().getFullYear();
+      function decode(id) {
+        const errors = [];
+        const isLLP =
+          id.length !== 21 &&
+          (id[3] === "-" ||
+            /^[A-Z]{3}/.test(id) ||
+            id.length === 8 ||
+            /^.{3}.?\d{4}$/.test(id));
+        const kind = isLLP ? "LLPIN" : "CIN";
+        const size = isLLP ? 8 : 21;
+        if (id.length !== size)
+          errors.push(
+            kind +
+              " requires " +
+              size +
+              " characters. Found " +
+              id.length +
+              ".",
+          );
+        if (/\s/.test(id))
+          errors.push("Remove internal spaces or put each ID on its own line.");
+        if (isLLP) {
+          if (!/^[A-Z]{3}/.test(id))
+            errors.push("Characters 1–3 must be letters A–Z.");
+          if (id[3] !== "-")
+            errors.push("Insert a hyphen at position 4, as in AAA-1234.");
+          if (!/^\d{4}$/.test(id.slice(4)))
+            errors.push("Use four digits after the hyphen.");
+          return {
+            kind,
+            errors,
+            values: [
+              "LLP",
+              "N/A",
+              "Not encoded",
+              "Not encoded",
+              "N/A",
+              "N/A",
+              id.slice(4),
+            ],
+          };
+        }
+        const listing = id[0],
+          industry = id.slice(1, 6),
+          state = id.slice(6, 8),
+          y = id.slice(8, 12),
+          type = id.slice(12, 15),
+          reg = id.slice(15);
+        if (!/^[LU]$/.test(listing))
+          errors.push("Position 1 must be L (listed) or U (unlisted).");
+        if (id.length >= 6 && !/^\d{5}$/.test(industry))
+          errors.push("Industry code (2–6) must be five digits.");
+        if (id.length >= 8 && !states[state])
+          errors.push(
+            "Unrecognised state code “" + state + "” at positions 7–8.",
+          );
+        if (id.length >= 12 && (!/^\d{4}$/.test(y) || +y < 1800 || +y > year))
+          errors.push(
+            "Year (9–12) must be four digits from 1800 to " + year + ".",
+          );
+        if (id.length >= 15 && !types[type])
+          errors.push(
+            "Unrecognised company type “" + type + "” at positions 13–15.",
+          );
+        if (id.length >= 16 && !/^\d{6}$/.test(reg))
+          errors.push("Registration number (16–21) must contain six digits.");
+        return {
+          kind,
+          errors,
+          values: [
+            "Company",
+            listing === "L" ? "Listed" : "Unlisted",
+            states[state],
+            y,
+            types[type],
+            industry,
+            reg,
+          ],
+        };
+      }
+      const input = $("ids");
+      let rows = [],
+        view = [],
+        page = 0,
+        lenis,
+        net;
+      const go = (el) => (lenis ? lenis.scrollTo(el) : el.scrollIntoView());
+      function update() {
+        let n = input.value.split("\n").filter((x) => x.trim()).length;
+        $("count").textContent =
+          n.toLocaleString("en-IN") + " identifier" + (n === 1 ? "" : "s");
+        $("clear").disabled = !input.value;
+        $("check").disabled = !n;
+        $("sample").hidden = !!n;
+        $("results").hidden = true;
+        rows = [];
+        view = [];
+      }
+      input.oninput = update;
+      $("sample").onclick = () => {
+        input.value =
+          "L17110MH1973PLC019786\nAAA-1234\nU12345XX2020PTC123456\nU72900KA2021OPC123456";
+        update();
+        input.focus();
+      };
+      $("clear").onclick = () => {
+        input.value = "";
+        update();
+        input.focus();
+      };
+      const make = (tag, value, cls = "") => {
+        let el = document.createElement(tag);
+        el.textContent = value;
+        el.className = cls;
+        return el;
+      };
+      function render() {
+        const list = $("list");
+        list.replaceChildren();
+        if (!view.length)
+          list.append(make("p", "No matching entries. Choose another filter."));
+        for (const r of view.slice(page * 10, page * 10 + 10)) {
+          const card = make("article", ""),
+            top = make("div", "", "row");
+          top.append(
+            make(
+              "small",
+              "Line " +
+                r.line +
+                (r.first ? " · Duplicate of line " + r.first : ""),
+            ),
+            make(
+              "span",
+              (r.ok ? "✓ Valid " : "Invalid ") + r.kind,
+              r.ok ? "badge" : "badge bad",
+            ),
+          );
+          card.append(
+            top,
+            make("code", r.id.length > 80 ? r.id.slice(0, 80) + "…" : r.id),
+          );
+          if (!r.ok) card.append(make("div", r.errors.join("\n"), "errors"));
+          else if (r.kind === "LLPIN")
+            card.append(
+              make(
+                "p",
+                "Limited liability partnership (LLP). State and year are not encoded. Company type and listing status do not apply.",
+              ),
+            );
+          else {
+            const dl = make("dl", "");
+            fields.forEach((field, i) => {
+              const group = make("div", "");
+              group.append(make("dt", field), make("dd", r.values[i]));
+              dl.append(group);
+            });
+            card.append(dl);
+          }
+          list.append(card);
+        }
+        $("pages").hidden = view.length <= 10;
+        $("page").textContent = page + 1 + " / " + Math.ceil(view.length / 10);
+        $("prev").disabled = !page;
+        $("next").disabled = (page + 1) * 10 >= view.length;
+        if (!paused && window.gsap)
+          gsap.from("#list article", {
+            opacity: 0,
+            y: 14,
+            duration: 0.32,
+            stagger: 0.035,
+          });
+      }
+      $("filter").onchange = () => {
+        const mode = $("filter").value;
+        view = rows.filter(
+          (r) =>
+            mode === "All" ||
+            (mode === "Duplicates" ? r.first : r.ok === (mode === "Valid")),
+        );
+        page = 0;
+        render();
+      };
+      $("check").onclick = () => {
+        const seen = new Map();
+        rows = [];
+        input.value.split("\n").forEach((line, i) => {
+          const id = line.trim().replace(/[a-z]/g, (c) => c.toUpperCase());
+          if (!id) return;
+          const result = decode(id),
+            first = seen.get(id);
+          if (!first) seen.set(id, i + 1);
+          rows.push({
+            ...result,
+            line: i + 1,
+            id,
+            first,
+            ok: !result.errors.length,
+          });
+        });
+        const valid = rows.filter((r) => r.ok).length;
+        $("stats").textContent =
+          rows.length +
+          " total · " +
+          valid +
+          " valid · " +
+          (rows.length - valid) +
+          " invalid · " +
+          (rows.length - seen.size) +
+          " repeated";
+        $("results").hidden = false;
+        $("filter").value = "All";
+        $("filter").onchange();
+        $("results").focus({ preventScroll: true });
+        lenis?.resize();
+        go($("results"));
+      };
+      for (const [key, step] of [
+        ["prev", -1],
+        ["next", 1],
+      ])
+        $(key).onclick = () => {
+          page += step;
+          render();
+          go($("results"));
+        };
+      $("csv").onclick = () => {
+        const quote = (x) =>
+          '"' +
+          String(x ?? "")
+            .replace(/^[=+@-]/, "'$&")
+            .replaceAll('"', '""') +
+          '"';
+        const data = [
+          [
+            "Line",
+            "ID",
+            "Format",
+            "Valid",
+            ...fields,
+            "Errors",
+            "Duplicate of line",
+          ],
+          ...rows.map((r) => [
+            r.line,
+            r.id,
+            r.kind,
+            r.ok,
+            ...(r.ok ? r.values : Array(7).fill("")),
+            r.errors.join(" | "),
+            r.first,
+          ]),
+        ];
+        const a = make("a", "");
+        a.href = URL.createObjectURL(
+          new Blob(
+            [
+              "\uFEFF" +
+                data.map((row) => row.map(quote).join(",")).join("\r\n"),
+            ],
+            { type: "text/csv;charset=utf-8" },
+          ),
+        );
+        a.download = "filesure-results.csv";
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+      };
+      const meanings = [
+        "L means listed. An unlisted company uses U.",
+        "17110 is the five-digit industry classification code.",
+        "MH identifies Maharashtra as the registration state.",
+        "1973 is the year of incorporation.",
+        "PLC means public limited company.",
+        "019786 is the six-digit registration number.",
+      ];
+      ["L", "17110", "MH", "1973", "PLC", "019786"].forEach((value, i) => {
+        const el = make("button", value);
+        el.style.setProperty(
+          "--c",
+          ["#007567", "#285bd1", "#994f04", "#7540b2", "#126581", "#354d70"][i],
+        );
+        el.onclick = () => {
+          for (const b of $("parts").children)
+            b.setAttribute("aria-pressed", b === el);
+          $("meaning").textContent = meanings[i];
+        };
+        $("parts").append(el);
+        if (!i) el.click();
+      });
+      let paused = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    </script>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"
+    ></script>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/three@0.134.0/build/three.min.js"
+    ></script>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.net.min.js"
+    ></script>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js"
+    ></script>
+    <script>
+      function motion() {
+        const button = $("motion");
+        button.hidden = false;
+        button.textContent = paused ? "▶" : "Ⅱ";
+        button.setAttribute(
+          "aria-label",
+          paused ? "Enable motion" : "Pause motion",
+        );
+        if (paused) {
+          net?.destroy();
+          net = null;
+          lenis?.destroy();
+          lenis = null;
+          window.gsap?.globalTimeline
+            .getChildren()
+            .forEach((a) => a.progress(1).kill());
+          return;
+        }
+        if (window.gsap)
+          gsap.from(".intro > *, .panel", {
+            y: 18,
+            opacity: 0,
+            stagger: 0.08,
+            duration: 0.65,
+            ease: "power3.out",
+            clearProps: "transform,opacity",
+          });
+        if (window.Lenis)
+          lenis = new Lenis({ autoRaf: true, lerp: 0.105, anchors: true });
+        try {
+          if (
+            window.VANTA &&
+            window.THREE &&
+            document.createElement("canvas").getContext("webgl")
+          )
+            net = VANTA.NET({
+              el: "#net",
+              color: 0x398eff,
+              backgroundColor: 0x06132c,
+              points: innerWidth < 650 ? 6 : 10,
+              maxDistance: 21,
+              spacing: 17,
+              showDots: true,
+              mouseControls: true,
+              touchControls: false,
+              gyroControls: false,
+            });
+        } catch {
+          $("net").replaceChildren();
+        }
+      }
+      $("motion").onclick = () => {
+        paused = !paused;
+        motion();
+      };
+      window.addEventListener("DOMContentLoaded", motion);
+    </script>
+  </body>
+</html>
