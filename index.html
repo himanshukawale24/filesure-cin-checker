@@ -5,23 +5,41 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>CIN & LLPIN Checker • FileSure</title>
     <style>
+      @font-face {
+        font-family: Geist;
+        src: url("assets/geist.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: swap;
+      }
+      :root {
+        --brand: #a860b9;
+        --brand-hover: #864d94;
+        --lavender: #f6eff8;
+        --rust: #a75707;
+        --ink: #192839;
+      }
+      .logo img {
+        width: clamp(112px, 34vw, 163px);
+        height: auto;
+      }
+
       * {
         box-sizing: border-box;
       }
       body {
         margin: 0;
-        background: #f2f6fa;
-        color: #102341;
+        background: #ffffff;
+        color: var(--ink);
         font:
-          16px/1.5 "Inter",
+          16px/1.5 Geist,
           Arial,
           sans-serif;
       }
       header {
         position: relative;
         isolation: isolate;
-        color: white;
-        background: #06132c;
+        color: var(--ink);
+        background: var(--lavender);
         margin-bottom: 126px;
       }
       #net,
@@ -33,14 +51,14 @@
         pointer-events: none;
       }
       #net {
-        opacity: 0.55;
+        opacity: 0.54;
       }
       .art {
         z-index: -1;
         background:
-          radial-gradient(ellipse at 50% 30%, #06132c 8%, transparent 67%),
-          radial-gradient(ellipse at 0 90%, #085b9c, transparent 52%),
-          radial-gradient(ellipse at 100% 90%, #00647f, transparent 52%);
+          radial-gradient(ellipse at 50% 30%, #fbebff 8%, transparent 67%),
+          radial-gradient(ellipse at 0 90%, #e4cee9, transparent 52%),
+          radial-gradient(ellipse at 100% 90%, #f2e6da, transparent 52%);
       }
       .art svg {
         position: absolute;
@@ -70,7 +88,10 @@
         padding: 22px 5%;
       }
       nav {
-        border-bottom: 1px solid #ffffff21;
+        background: white;
+        box-shadow: 0 0 0 100vmax white;
+        clip-path: inset(0 -100vmax);
+        border-bottom: 1px solid #e5e7eb;
       }
       .logo {
         font-size: 25px;
@@ -86,13 +107,15 @@
         text-decoration: underline;
       }
       nav a {
-        color: #d2e3fc;
+        color: #323232;
         margin-right: 15px;
       }
       button,
       select {
-        font: 600 14px Arial;
-        color: #1b486d;
+        font:
+          600 14px Geist,
+          Arial;
+        color: var(--brand-hover);
         cursor: pointer;
         background: none;
         border: 0;
@@ -102,21 +125,21 @@
       }
       button:hover,
       select {
-        background: #eef5fb;
+        background: #f6eff8;
       }
       button:disabled {
         opacity: 0.55;
         cursor: default;
       }
       #motion {
-        color: white;
-        border: 1px solid #ffffff42;
+        color: var(--ink);
+        border: 1px solid #e4cee9;
         border-radius: 50%;
         width: 36px;
         height: 36px;
       }
       #motion:hover {
-        background: #164464;
+        background: #f6eff8;
       }
       .intro {
         text-align: center;
@@ -125,7 +148,7 @@
       .eyebrow {
         font: 600 11px/1.3 monospace;
         letter-spacing: 2px;
-        color: #71ebd9;
+        color: var(--rust);
         text-transform: uppercase;
       }
       .eyebrow:before {
@@ -134,8 +157,8 @@
         width: 7px;
         height: 7px;
         border-radius: 100%;
-        background: currentColor;
-        box-shadow: 0 0 12px;
+        background: #e07000;
+        box-shadow: 0 0 0 4px #f2e6da;
         margin-right: 10px;
       }
       h1 {
@@ -145,17 +168,17 @@
         margin: 18px 0 16px;
       }
       h1 span {
-        color: #63ebdb;
-        background: linear-gradient(110deg, #68bcff, #62ffe1);
+        color: var(--brand-hover);
+        background: linear-gradient(110deg, #864d94, #a860b9);
         background-clip: text;
         -webkit-text-fill-color: transparent;
       }
       p {
         margin: 0;
-        color: #556882;
+        color: #545454;
       }
       .intro p {
-        color: #c5d6ed;
+        color: #545454;
         font-size: 18px;
         max-width: 525px;
         margin: auto;
@@ -171,9 +194,9 @@
         margin-top: -56px;
         background: white;
         box-shadow:
-          0 18px 50px #0620481c,
-          0 0 0 6px #ffffff1f;
-        color: #142844;
+          0 18px 50px #5a306720,
+          0 0 0 6px #ffffff78;
+        color: var(--ink);
         padding: 24px 28px;
         border-radius: 22px;
       }
@@ -183,45 +206,45 @@
         letter-spacing: -0.45px;
       }
       #sample {
-        color: #075cc3;
+        color: var(--brand-hover);
       }
       textarea {
         resize: vertical;
         display: block;
         width: 100%;
         min-height: 126px;
-        border: 1px solid #d6e0ed;
-        background: #f8fafc;
+        border: 1px solid #d1d5db;
+        background: #fafafa;
         padding: 16px;
         border-radius: 12px;
         margin: 12px 0 18px;
         font:
           16px/1.65 "Consolas",
           monospace;
-        color: #112946;
+        color: var(--ink);
         overscroll-behavior: contain;
       }
       textarea::placeholder {
-        color: #687d98;
+        color: #6b6e78;
       }
       :focus-visible {
-        outline: 3px solid #53a7ff;
+        outline: 3px solid #a860b9;
         outline-offset: 2px;
       }
       .primary {
-        background: linear-gradient(110deg, #1267f4, #144ce1);
+        background: var(--brand);
         color: white;
-        box-shadow: 0 5px 12px #145ce530;
+        box-shadow: 0 5px 12px #a860b930;
         padding: 16px 22px;
         font-size: 15px;
       }
       .primary:hover {
-        background: #064bc7;
+        background: var(--brand-hover);
       }
       small,
       footer {
         font-size: 13px;
-        color: #546984;
+        color: #545454;
       }
       .note {
         text-align: center;
@@ -243,7 +266,7 @@
       article,
       .guide {
         background: white;
-        border: 1px solid #dbe5ef;
+        border: 1px solid #e5e7eb;
         border-radius: 16px;
         margin: 14px 0;
         padding: 22px;
@@ -268,7 +291,7 @@
       }
       details {
         padding: 17px 0;
-        border-bottom: 1px solid #dbe5ef;
+        border-bottom: 1px solid #e5e7eb;
       }
       summary {
         font-weight: bold;
@@ -279,7 +302,7 @@
       }
       footer {
         margin-top: 55px;
-        border-top: 1px solid #dbe5ef;
+        border-top: 1px solid #e5e7eb;
       }
       code {
         font-size: 16px;
@@ -289,16 +312,16 @@
       }
       .badge {
         font-size: 13px;
-        color: #006759;
-        background: #d9faf0;
+        color: #15803d;
+        background: #ecfdf3;
         padding: 5px 10px;
         border-radius: 9px;
         font-weight: bold;
       }
       .bad,
       .errors {
-        color: #ad2432;
-        background: #fff1f3;
+        color: #b42318;
+        background: #fef2f2;
       }
       .errors {
         padding: 12px 15px;
@@ -315,7 +338,7 @@
       }
       dt {
         font-size: 13px;
-        color: #556882;
+        color: #545454;
       }
       dd {
         margin: 0;
@@ -411,9 +434,9 @@
         <svg viewBox="0 0 1440 500" preserveAspectRatio="none">
           <defs>
             <linearGradient id="ocean">
-              <stop stop-color="#42aaff" />
-              <stop offset=".5" stop-color="#386fff" />
-              <stop offset="1" stop-color="#54ffec" />
+              <stop stop-color="#a860b9" />
+              <stop offset=".5" stop-color="#864d94" />
+              <stop offset="1" stop-color="#a75707" />
             </linearGradient>
           </defs>
           <g id="waves" fill="none" stroke="url(#ocean)"></g>
@@ -421,21 +444,12 @@
       </div>
       <nav>
         <div class="logo">
-          <svg
-            width="32"
-            height="35"
-            viewBox="0 0 32 35"
-            fill="none"
-            aria-hidden="true"
-          >
-            <path d="M2 33V4Q2 1 5 1H29L23 8H9V26Z" fill="#69f5df" />
-            <path d="M12 12H29L23 19H12Z" fill="#60abff" />
-            <path
-              d="M12 26L17 31L30 17"
-              stroke="#69f5df"
-              stroke-width="4"
-            /></svg
-          >FileSure
+          <img
+            src="assets/logo-dark.png"
+            width="163"
+            height="24"
+            alt="FileSure"
+          />
         </div>
         <div class="actions">
           <a href="#guide">How it works</a
@@ -931,7 +945,7 @@
         const el = make("button", value);
         el.style.setProperty(
           "--c",
-          ["#007567", "#285bd1", "#994f04", "#7540b2", "#126581", "#354d70"][i],
+          ["#864d94", "#192839", "#a75707", "#864d94", "#a75707", "#192839"][i],
         );
         el.onclick = () => {
           for (const b of $("parts").children)
@@ -963,7 +977,7 @@
       function motion() {
         const button = $("motion");
         button.hidden = false;
-        button.textContent = paused ? "▶" : "Ⅱ";
+        button.textContent = paused ? "▶︎" : "Ⅱ";
         button.setAttribute(
           "aria-label",
           paused ? "Enable motion" : "Pause motion",
@@ -979,13 +993,20 @@
           return;
         }
         if (window.gsap)
-          gsap.from(".intro > *, .panel", {
+          gsap.from(".intro > *", {
             y: 18,
             opacity: 0,
             stagger: 0.08,
             duration: 0.65,
             ease: "power3.out",
             clearProps: "transform,opacity",
+          });
+        if (window.gsap)
+          gsap.from(".panel", {
+            y: 18,
+            duration: 0.7,
+            ease: "power3.out",
+            clearProps: "transform",
           });
         if (window.Lenis)
           lenis = new Lenis({ autoRaf: true, lerp: 0.105, anchors: true });
@@ -997,8 +1018,8 @@
           )
             net = VANTA.NET({
               el: "#net",
-              color: 0x398eff,
-              backgroundColor: 0x06132c,
+              color: 0xa860b9,
+              backgroundColor: 0xf6eff8,
               points: innerWidth < 650 ? 6 : 10,
               maxDistance: 21,
               spacing: 17,
