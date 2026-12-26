@@ -41,10 +41,18 @@ The page uses HTML, CSS and JavaScript. GSAP animates transitions, Vanta NET use
 
 ## Verification
 
-Run `node test.cjs` with Node.js 20 or newer. The test reads the decoder from the page and checks 19 cases without external packages. See [review notes](REVIEW.md) for browser tests and AI assistance.
+Run `node test.cjs` with Node.js 20 or newer. The test reads the decoder from the page and checks the original cases and the validation regressions without external packages. See [review notes](REVIEW.md) for browser tests and AI assistance.
 
 ## Sources and credits
 
 - [FIU India reporting manual, CIN format](https://fiuindia.gov.in/pdfs/quicklinks/User_Manual_Reports_FINGate_Portal.pdf#page=70) and [Annual Survey of Industries instructions](https://des.delhi.gov.in/sites/default/files/DES/generic_multiple_files/asi_manual_2022-23.pdf#page=23)
 - [FileSure careers](https://careers.filesure.in/) provided the visual reference and wordmark. FileSure branding belongs to its owner. This independent submission is not an official registry service or a FileSure endorsement.
 - [Geist font licence](assets/OFL.txt) · [GSAP](https://github.com/greensock/gsap) · [Vanta](https://github.com/tengbao/vanta) · [Three.js](https://github.com/mrdoob/three.js) · [Lenis](https://github.com/darkroomengineering/lenis)
+
+## Reading results
+
+- **Valid** means the format and known codes passed with no advisory flags.
+- **Needs review** means the structure passed, but the industry code, registration number or LLPIN suffix is all zeros, or the listed marker appears with a private classification (PTC, FTC, OPC, GAT or ULT). These are conservative review prompts. The CSV retains a true format result and records the warnings separately.
+- **Invalid** includes incomplete IDs. A missing hyphen in an otherwise complete LLPIN gets a single correction suggestion. The checker never applies a correction automatically.
+
+The [2024–25 ASI manual, section 3.3.3.1](https://mahaces.maharashtra.gov.in/files/survey/ASI%20Manual%202024-25.pdf#page=25) is the reference for FLC and FTC. Both refer to foreign companies incorporated in India, public limited and private limited respectively.

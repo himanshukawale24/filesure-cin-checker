@@ -20,3 +20,16 @@ The initial design used navy and teal. After review, the interface adopted the l
 The automated decoder cases run separately from the browser checks. The standalone build was exercised in Chromium at 360 and 1280 CSS pixels with reduced motion on the smaller viewport. The browser checks covered the sample, the long batch, pagination, download and clearing. This is viewport testing, not physical-device testing.
 
 Before sharing a live URL, repeat the sample on the hosted page and verify that the font, logo and scripts load under the repository path.
+
+## Validation review
+
+| Test input | Result |
+| --- | --- |
+| L17110MH | Incomplete CIN, 8 of 21 characters. |
+| AAA1234 | A single missing-hyphen diagnostic suggests AAA-1234. |
+| U01500UT2024PTC017799 | Uttarakhand, private limited. |
+| L00000MH2000OPC000000 | Format matches. Review industry, listing and registration together. |
+
+The [18 October 2026 registry snapshot](https://huggingface.co/datasets/companies-directory/india-companies-official) is a third-party copy, not a live MCA lookup. Of 3,192,604 rows, 3,192,528 matched the CIN character pattern. Within those, 6,729 UT rows and 13,381 UR rows had Uttarakhand in the address region. The address region alone is not the registered state. A [separate company record](https://www.thecompanycheck.com/company/maharishi-three-worlds-education-private-limited/U01500UT2024PTC017799) confirms UT with RoC Uttarakhand.
+
+Among matching rows, 581 had industry code 00000, four had registration number 000000, and 25 paired L with PTC. Observed values can include historical records or data errors. These counts support flagging unusual values without asserting invalid registration. The LLPIN suffix warning is a separate precaution. No registry dataset is bundled or queried by the page.

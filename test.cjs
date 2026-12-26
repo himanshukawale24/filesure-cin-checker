@@ -49,4 +49,53 @@ for (const [id, expected] of [
 ])
   assert.match(decode(id).errors.join(" "), expected, id);
 assert(decode("X12345XX9999XYZ12345X").errors.length >= 5);
-console.log("All 19 decoder cases passed.");
+for (const prefix of ["L17110MH", "U12345KA", "L17110MH1973PLC01978"]) {
+  const result = decode(prefix);
+  assert.equal(result.kind, "CIN");
+  assert.equal(result.errors.length, 1);
+  assert.match(result.errors[0], /^Incomplete CIN requires 21 characters/);
+}
+for (const id of ["AAA1234", "LAA0123", "UAB1234"]) {
+  const row = decode(id);
+  assert.equal(row.kind, "LLPIN");
+  assert.deepEqual(
+    [...row.errors],
+    [
+      "Missing hyphen. Suggested correction: " +
+        id.slice(0, 3) +
+        "-" +
+        id.slice(3),
+    ],
+  );
+}
+for (const [code, word] of [
+  ["FLC", "Public"],
+  ["FTC", "Private"],
+]) {
+  const result = decode("U12345MH2000" + code + "012345");
+  assert.equal(
+    result.values[4],
+    word + " limited foreign company incorporated in India",
+  );
+  assert.equal(result.errors.length + result.warnings.length, 0);
+}
+for (const id of ["U01500UT2024PTC017799", "U40101UR2004GOI028675"]) {
+  const result = decode(id);
+  assert.equal(result.values[2], "Uttarakhand");
+  assert.equal(result.errors.length, 0);
+}
+for (const [id, count] of [
+  ["U00000HR2001PTC078768", 1],
+  ["U74900DL2008PLC000000", 1],
+  ["L12345MH2000PTC123456", 1],
+  ["L00000MH2000OPC000000", 3],
+  ["AAA-0000", 1],
+  ["L12345MH2000FLC123456", 0],
+  ["L12345MH2000FTC123456", 1],
+]) {
+  const row = decode(id);
+  assert.equal(row.errors.length, 0, id);
+  assert.equal(row.warnings.length, count, id);
+}
+assert.equal(decode("L00000XX2000OPC000000").warnings.length, 0);
+console.log("All decoder checks passed.");

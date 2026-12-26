@@ -3,7 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="description" content="Check Indian CIN and LLPIN formats in bulk. Decode company details, identify errors by line and export results as CSV." />
+    <meta
+      name="description"
+      content="Check Indian CIN and LLPIN formats in bulk. Decode company details, identify errors by line and export results as CSV."
+    />
     <title>CIN &amp; LLPIN Checker | Himanshu Kawale</title>
     <style>
       @font-face {
@@ -331,6 +334,16 @@
         white-space: pre-line;
         overflow-wrap: anywhere;
       }
+      .review {
+        color: #804207;
+        background: #fff4df;
+      }
+      .advice {
+        white-space: pre-line;
+        padding: 12px 15px;
+        border-radius: 8px;
+        margin-top: 12px;
+      }
       dl {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(146px, 1fr));
@@ -539,6 +552,7 @@
           <select id="filter" aria-label="Filter results">
             <option>All</option>
             <option>Valid</option>
+            <option>Needs review</option>
             <option>Invalid</option>
             <option>Duplicates</option>
           </select>
@@ -566,6 +580,15 @@
           </p>
         </details>
         <details>
+          <summary>What does “Needs review” mean?</summary>
+          <p>
+            The format matches, but an all-zero field or an unusual pairing of
+            listing status and company type deserves a second look. Verify these
+            details against MCA records. Each row counts once under Valid, Needs
+            review or Invalid.
+          </p>
+        </details>
+        <details>
           <summary>Does a valid result prove registration?</summary>
           <p>
             No. This tool checks structure and known codes. It cannot confirm
@@ -583,7 +606,9 @@
         </details>
       </section>
     </main>
-    <footer>Independent demo by Himanshu Kawale<a href="#top">Back to top ↑</a></footer>
+    <footer>
+      Independent demo by Himanshu Kawale<a href="#top">Back to top ↑</a>
+    </footer>
     <script>
       const $ = (id) => document.getElementById(id);
       for (let i = 0; i < 45; i++) {
@@ -639,6 +664,7 @@
         TS: "Telangana",
         TR: "Tripura",
         UP: "Uttar Pradesh",
+        UT: "Uttarakhand",
         UR: "Uttarakhand",
         UK: "Uttarakhand",
         UA: "Uttarakhand",
@@ -651,12 +677,12 @@
         GOI: "Central government company",
         SGC: "State government company",
         NPL: "Not-for-profit company",
-        FTC: "Foreign subsidiary",
+        FTC: "Private limited foreign company incorporated in India",
         GAP: "General association (public)",
         GAT: "General association (private)",
         ULL: "Unlimited liability (public)",
         ULT: "Unlimited liability (private)",
-        FLC: "FLC (legacy classification)",
+        FLC: "Public limited foreign company incorporated in India",
       };
       const fields = [
         "Entity",
@@ -669,18 +695,29 @@
       ];
       const year = new Date().getFullYear();
       function decode(id) {
-        const errors = [];
+        const errors = [],
+          warnings = [];
+        // Prefer the CIN prefix over weak cues such as length or a digit suffix.
+        const cinPrefix = /^[LU]\d/.test(id);
         const isLLP =
+          !cinPrefix &&
           id.length !== 21 &&
-          (id[3] === "-" ||
-            /^[A-Z]{3}/.test(id) ||
-            id.length === 8 ||
-            /^.{3}.?\d{4}$/.test(id));
+          (/^[A-Z]{3}/.test(id) || id[3] === "-" || /^.{3}.?\d{4}$/.test(id));
+        if (/^[A-Z]{3}\d{4}$/.test(id)) {
+          const suggestion = id.slice(0, 3) + "-" + id.slice(3);
+          return {
+            kind: "LLPIN",
+            errors: ["Missing hyphen. Suggested correction: " + suggestion],
+            warnings,
+            values: [],
+          };
+        }
         const kind = isLLP ? "LLPIN" : "CIN";
         const size = isLLP ? 8 : 21;
         if (id.length !== size)
           errors.push(
-            kind +
+            (id.length < size ? "Incomplete " : "") +
+              kind +
               " requires " +
               size +
               " characters. Found " +
@@ -696,8 +733,13 @@
             errors.push("Insert a hyphen at position 4, as in AAA-1234.");
           if (!/^\d{4}$/.test(id.slice(4)))
             errors.push("Use four digits after the hyphen.");
+          if (!errors.length && id.endsWith("0000"))
+            warnings.push(
+              "The LLPIN ends in four zeros. Verify the number against the LLP record.",
+            );
           return {
             kind,
+            warnings,
             errors,
             values: [
               "LLP",
@@ -732,10 +774,31 @@
           errors.push(
             "Unrecognised company type “" + type + "” at positions 13–15.",
           );
-        if (id.length >= 16 && !/^\d{6}$/.test(reg))
+        if (reg && /\D/.test(reg))
           errors.push("Registration number (16–21) must contain six digits.");
+        // Advisory checks never turn a structurally valid identifier into an error.
+        if (!errors.length) {
+          if (industry === "00000")
+            warnings.push(
+              "Industry code 00000 is unusual. Confirm the activity in MCA master data.",
+            );
+          if (reg === "000000")
+            warnings.push(
+              "Registration number 000000 is unusual. Check the original incorporation record.",
+            );
+          if (
+            listing === "L" &&
+            ["PTC", "FTC", "OPC", "GAT", "ULT"].includes(type)
+          )
+            warnings.push(
+              "Listed status (L) is unusual for " +
+                type +
+                ". Verify the company type and listing status with MCA.",
+            );
+        }
         return {
           kind,
+          warnings,
           errors,
           values: [
             "Company",
@@ -801,8 +864,14 @@
             ),
             make(
               "span",
-              (r.ok ? "✓ Valid " : "Invalid ") + r.kind,
-              r.ok ? "badge" : "badge bad",
+              r.warnings.length
+                ? r.kind + " · Needs review"
+                : r.ok
+                  ? "✓ Valid " + r.kind + " format"
+                  : r.errors[0].startsWith("Incomplete")
+                    ? "Incomplete " + r.kind
+                    : "Invalid " + r.kind,
+              r.warnings.length ? "badge review" : r.ok ? "badge" : "badge bad",
             ),
           );
           card.append(
@@ -826,6 +895,14 @@
             });
             card.append(dl);
           }
+          if (r.warnings.length)
+            card.append(
+              make(
+                "div",
+                "Format matches. " + r.warnings.join("\n"),
+                "review advice",
+              ),
+            );
           list.append(card);
         }
         $("pages").hidden = view.length <= 10;
@@ -845,7 +922,7 @@
         view = rows.filter(
           (r) =>
             mode === "All" ||
-            (mode === "Duplicates" ? r.first : r.ok === (mode === "Valid")),
+            (mode === "Duplicates" ? r.first : r.status === mode),
         );
         page = 0;
         render();
@@ -865,15 +942,23 @@
             id,
             first,
             ok: !result.errors.length,
+            status: result.errors.length
+              ? "Invalid"
+              : result.warnings.length
+                ? "Needs review"
+                : "Valid",
           });
         });
-        const valid = rows.filter((r) => r.ok).length;
+        const valid = rows.filter((r) => r.status === "Valid").length;
+        const review = rows.filter((r) => r.status === "Needs review").length;
         $("stats").textContent =
           rows.length +
           " total · " +
           valid +
           " valid · " +
-          (rows.length - valid) +
+          review +
+          " for review · " +
+          (rows.length - valid - review) +
           " invalid · " +
           (rows.length - seen.size) +
           " repeated";
@@ -905,7 +990,9 @@
             "Line",
             "ID",
             "Format",
-            "Valid",
+            "Format valid",
+            "Status",
+            "Warnings",
             ...fields,
             "Errors",
             "Duplicate of line",
@@ -915,6 +1002,8 @@
             r.id,
             r.kind,
             r.ok,
+            r.status,
+            r.warnings.join(" | "),
             ...(r.ok ? r.values : Array(7).fill("")),
             r.errors.join(" | "),
             r.first,
